@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cardiolopedia.com/sitemap.xml
