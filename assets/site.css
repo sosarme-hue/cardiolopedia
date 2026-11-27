@@ -578,3 +578,6 @@ a.card.person:hover .cimg img{transform:none}
   .heroimgs.solo img{object-fit:cover;object-position:center top!important}
   .heroimgs.solo .visual:first-child{border-radius:14px}
 }
+.resumen{background:var(--card,#fff);border:1px solid var(--line,#e5e0da);border-left:4px solid var(--accent,#b3261e);border-radius:12px;padding:14px 18px 6px;margin:0 0 24px}
+.resumen .resh{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px;margin:0 0 8px;color:var(--accent,#b3261e)}
+.resumen ul{margin:0 0 8px;padding-left:18px}.resumen li{margin:0 0 6px}
