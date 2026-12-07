@@ -394,3 +394,33 @@ window.AVISO_COOKIES={politica:{es:"/cookies/",en:"/en/cookies/"},color:"#076e87
   window.avisoCookies = { abrir: function () { abrir(true); }, permiso: function (k) { var v = leer(); return !!(v && v[k]); } };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();
+
+/* organo-portada v1: detener animación y ampliar el órgano de la portada */
+(function () {
+  "use strict";
+  var K = "organ-rm", mq = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : null;
+  function still() { try { if (localStorage.getItem(K) === "1") return true; } catch (e) {} return !!(mq && mq.matches); }
+  function apply() {
+    var s = still();
+    [].slice.call(document.querySelectorAll("img[data-still]")).forEach(function (im) {
+      if (!im.dataset.anim) im.dataset.anim = im.getAttribute("src");
+      var w = s ? im.dataset.still : im.dataset.anim; if (im.getAttribute("src") !== w) im.setAttribute("src", w);
+    });
+    [].slice.call(document.querySelectorAll("[data-organ-rm]")).forEach(function (b) {
+      b.setAttribute("aria-pressed", String(s)); b.textContent = s ? b.dataset.on : b.dataset.off;
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-organ-rm]") : null;
+    if (b) { try { localStorage.setItem(K, still() ? "0" : "1"); } catch (x) {} apply(); return; }
+    var z = e.target.closest ? e.target.closest("[data-organ-zoom]") : null, dz = document.getElementById("organ-zoom");
+    if (z) {
+      var src = still() ? z.dataset.zoomStill : z.dataset.zoom;
+      if (!dz || !dz.showModal) { window.open(src, "_blank", "noopener"); return; }
+      dz.querySelector("img").src = src; dz.showModal(); return;
+    }
+    if (dz && (e.target === dz || (e.target.closest && e.target.closest("[data-organ-close]")))) dz.close();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", apply);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", apply); else apply();
+})();
